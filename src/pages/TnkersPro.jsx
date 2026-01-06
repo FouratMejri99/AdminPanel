@@ -153,7 +153,7 @@ const TnkersPro = () => {
                 <CardTitle>
                     <Button size="sm" variant="link" className="text-xl sm:text-2xl text-primary-foreground dark:text-primary px-0"
                         onClick={() => { handleCacheClear(HANDYMAN_LOCAL_STORAGE_KEY_PREFIX, setCurrentPage, setCachedData, cachedData); setSelectedStatus("") }}>
-                        List of Tnkers Pro
+                        List of Professionals
                     </Button>
                     <p className="text-xs p-0 mb-2 md:mb-0">last check: {lastCheck}</p>
                 </CardTitle>

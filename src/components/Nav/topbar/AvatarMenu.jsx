@@ -16,23 +16,28 @@ import {
     DropdownMenuSeparator,
     DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
-import { signOut } from "firebase/auth";
-import { auth } from "@/config/firebase";
+import { useContext } from "react";
+import { useNavigate } from "react-router-dom";
+import { Context } from "@/context/AuthContext";
 
 export function AvatarMenu() {
-    const handleLogout = async () => {
-        try {
-            await signOut(auth); // Sign out the user
-        } catch (error) {
-            console.error("Error signing out:", error);
-        }
+    const { setUser } = useContext(Context);
+    const navigate = useNavigate();
+    
+    const handleLogout = () => {
+        // Remove user from localStorage
+        localStorage.removeItem('adminUser');
+        // Clear user from context
+        setUser(null);
+        // Navigate to login
+        navigate('/login');
     };
     return (
         <DropdownMenu>
             <DropdownMenuTrigger asChild>
                 <Avatar className="cursor-pointer border hover:shadow-lg">
                     <AvatarImage src="/images/Logo Tinker f.svg" alt="avatar" />
-                    <AvatarFallback className="text-center">Tnker Admin</AvatarFallback>
+                    <AvatarFallback className="text-center">Admin</AvatarFallback>
                 </Avatar>
             </DropdownMenuTrigger>
             <DropdownMenuContent className="w-56 me-5">

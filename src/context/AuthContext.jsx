@@ -1,30 +1,31 @@
 import { useState, useContext, useEffect, createContext } from "react";
-import { auth } from "@/config/firebase";
-import { onAuthStateChanged } from "firebase/auth";
 
 export const Context = createContext();
+
 export function AuthContext({ children }) {
-    const [user, setUser] = useState();
+    const [user, setUser] = useState(null);
     const [loading, setLoading] = useState(true);
 
     useEffect(() => {
-        let unsubscribe;
-        unsubscribe = onAuthStateChanged(auth, (currentUser) => {
-            setLoading(false);
-            if (currentUser) setUser(currentUser);
-            else { setUser(null) }
-        });
-        return () => {
-            if (unsubscribe) unsubscribe();
+        // Check localStorage for existing session
+        const storedUser = localStorage.getItem('adminUser');
+        if (storedUser) {
+            try {
+                setUser(JSON.parse(storedUser));
+            } catch (error) {
+                console.error('Error parsing stored user:', error);
+                localStorage.removeItem('adminUser');
+            }
         }
+        setLoading(false);
     }, []);
+
     const values = {
         user: user,
         setUser: setUser
     }
+    
     return <Context.Provider value={values}>
-        {!loading &&
-            children
-        }
+        {!loading && children}
     </Context.Provider>
 }

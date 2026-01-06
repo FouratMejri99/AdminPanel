@@ -64,7 +64,7 @@ const Account = () => {
                         <BreadcrumbSeparator />
                         <BreadcrumbItem>
                             <Link to={"/tnkerspro"} className="transition-colors hover:text-foreground">
-                                Tnkers Pro
+                                Professionals
                             </Link>
                         </BreadcrumbItem>
                         <BreadcrumbSeparator />

@@ -1,6 +1,6 @@
-# Dashboard Admin Panel
+# Admin Panel
 
-Admin Panel Front with ReactJs styled with Tailwind CSS using Shadcn UI for custom theming and custom components.
+Admin Panel built with ReactJs, styled with Tailwind CSS using Shadcn UI for custom theming and custom components.
 
 # Getting Started
 
@@ -20,13 +20,9 @@ Currently, two official plugins are available:
 - [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md) uses [Babel](https://babeljs.io/) for Fast Refresh
 - [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
 
-# FireBase conf
+# Configuration
 
-You can find the firebase configuration variables in the firebase platform by following these steps :
-
-1. Choose your firebase project
-2. Go to project settings (top-left)
-3. In `Your apps` chose `React Admin App` or the app you want to work with. You will find the firebase Config in the `firebaseConfig` constant there
+This admin panel uses localStorage for authentication. No external services are required for basic functionality.
 
 # node version
 

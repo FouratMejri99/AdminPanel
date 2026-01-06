@@ -25,7 +25,6 @@ import {
 import { Link, useLocation } from "react-router-dom"
 import { useTheme } from "@/components/theme-provider"
 import { Context } from "@/context/AuthContext"
-import { updateProfile } from "firebase/auth"
 
 // List of navigation items with title, icon, active state, and link
 const navItems = [
@@ -55,7 +54,7 @@ const navItems = [
         link: "/services",
     },
     {
-        title: "Tnkers",
+        title: "Users",
         icon: <UsersRound />,
         link: "/tnkers",
     },
@@ -82,7 +81,7 @@ const Sidebar = ({ className, expanded, setExpanded, ...props }) => {
                     <img
                         src={logoSrc}
                         className={`overflow-hidden transition-all ${expanded ? "w-3/4" : "w-full"} `}
-                        alt="Tnker Logo"
+                        alt="Admin Panel Logo"
                     />
                 </CardTitle>
                 <Button variant="outline" size="sm"
@@ -117,7 +116,7 @@ const Sidebar = ({ className, expanded, setExpanded, ...props }) => {
                                     </Link>
                                     <Link to={"/tnkerspro"} className={`p-3 flex items-center last:mb-0 cursor-pointer rounded-md transition-all ${"/tnkerspro" === activeLink ? "bg-primary/15 hover:bg-primary/50 dark:bg-primary/75 dark:hover:bg-primary" : "hover:bg-secondary"} ${expanded ? "ml-4" : "flex-col"}`}>
                                         <UserCog />
-                                        <p className={`${expanded ? "text-lg" : "text-sm"} text-center font-medium leading-none ms-1`}>Tnkers Pro</p>
+                                        <p className={`${expanded ? "text-lg" : "text-sm"} text-center font-medium leading-none ms-1`}>Professionals</p>
                                     </Link>
                                     <Link to={"/plans"} className={`p-3 flex items-center last:mb-0 cursor-pointer rounded-md transition-all 
                                         ${"/plans" === activeLink ? "bg-primary/15 hover:bg-primary/50 dark:bg-primary/75 dark:hover:bg-primary" : "hover:bg-secondary"}
@@ -146,11 +145,11 @@ const Sidebar = ({ className, expanded, setExpanded, ...props }) => {
                         <div className="flex items-center justify-center">
                             <Avatar className="h-14 w-14 border">
                                 <AvatarImage src="/images/Logo Tinker f.svg" alt="@shadcn" />
-                                <AvatarFallback className="text-center">Tnker Admin</AvatarFallback>
+                                <AvatarFallback className="text-center">Admin</AvatarFallback>
                             </Avatar>
                             <div className={`flex flex-col overflow-hidden transition-all ${expanded ? "w-52 ml-3" : "w-0 opacity-0"}`}>
-                                <h4 className="font-semibold">{user.displayName ? user.displayName : "Tnker Admin"}</h4>
-                                <span className="text-xs">{user.email}</span>
+                                <h4 className="font-semibold">{user?.displayName || "Admin"}</h4>
+                                <span className="text-xs">{user?.email || "admin@admin.com"}</span>
                             </div>
                         </div>
                     </CardContent>

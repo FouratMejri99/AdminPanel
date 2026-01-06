@@ -120,10 +120,10 @@ const SheetNav = () => {
                     <div className={"flex border-t p-2 w-full items-center"}>
                         <Avatar className="h-14 w-14 me-2 border border-primary">
                             <AvatarImage src="/images/Logo Tinker f.svg" alt="@shadcn" />
-                            <AvatarFallback className="text-center">Tnker Admin</AvatarFallback>
+                            <AvatarFallback className="text-center">Admin</AvatarFallback>
                         </Avatar>
                         <div>
-                            <h4 className="font-semibold">Hello Tnker</h4>
+                            <h4 className="font-semibold">Hello Admin</h4>
                             <span className="text-xs">tntinker7@gmail.com</span>
                         </div>
                     </div>
